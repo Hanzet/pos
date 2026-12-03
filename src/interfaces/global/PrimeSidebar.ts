@@ -1,8 +1,8 @@
 export interface IBasePrimeSidebarProps {
   open: boolean;
-  side?: "left" | "right" | "top" | "bottom";
+  side?: "left" | "right";
   width?: string;
-  collapsible?: boolean;
+  collapsible?: "offcanvas" | "icon" | "none";
   dismissable?: boolean;
   hideOnOutsideClick?: boolean;
 }

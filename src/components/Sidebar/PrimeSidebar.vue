@@ -8,7 +8,7 @@ import type {
 withDefaults(defineProps<IBasePrimeSidebarProps>(), {
   side: "left",
   width: undefined,
-  collapsible: false,
+  collapsible: "none",
   dismissable: true,
   hideOnOutsideClick: true,
 });
