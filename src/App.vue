@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import PrimeToast from "./components/Toast/PrimeToast.vue";
 </script>
 
 <template>
-  <HelloWorld />
+  <RouterView />
+  <PrimeToast />
 </template>
