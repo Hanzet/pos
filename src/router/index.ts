@@ -1,9 +1,9 @@
 import { createRouter, createWebHistory } from "vue-router";
-import authRoutes from "./auth";
+import loginRoutes from "@/modules/login/routes";
 
 const router = createRouter({
   history: createWebHistory(),
-  routes: [...authRoutes],
+  routes: [...loginRoutes],
 });
 
 export default router;

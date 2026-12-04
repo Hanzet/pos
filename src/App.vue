@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import PrimeToast from "./components/Toast/PrimeToast.vue";
+import BaseToast from "@/shared/components/BaseToast.vue";
 </script>
 
 <template>
   <RouterView />
-  <PrimeToast />
+  <BaseToast />
 </template>
