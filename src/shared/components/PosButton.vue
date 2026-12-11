@@ -9,9 +9,13 @@ const props = withDefaults(defineProps<IPosButtonProps>(), {
   size: "default",
   disabled: false,
   loading: false,
+  active: false,
 });
 
-const variantClasses: Record<NonNullable<IPosButtonProps["variant"]>, string> = {
+const FOCUS_CLASSES =
+  "transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50";
+
+const variantClasses: Record<Exclude<NonNullable<IPosButtonProps["variant"]>, "nav">, string> = {
   default: "bg-primary text-primary-foreground hover:bg-primary/90",
   secondary: "bg-muted text-foreground hover:bg-muted/80",
   destructive: "bg-destructive text-white hover:bg-destructive/90",
@@ -26,11 +30,24 @@ const sizeClasses: Record<NonNullable<IPosButtonProps["size"]>, string> = {
   lg: "h-10 px-6 text-base",
 };
 
-const classes = computed(() => [
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
-  variantClasses[props.variant],
-  props.variant === "link" ? "h-auto p-0" : sizeClasses[props.size],
-]);
+const classes = computed(() => {
+  if (props.variant === "nav") {
+    return [
+      "inline-flex w-full min-h-[40px] cursor-pointer items-center justify-between gap-2 rounded border px-3 py-2.5 text-left text-sm font-medium",
+      FOCUS_CLASSES,
+      props.active
+        ? "border-outline-variant bg-surface-container-lowest text-primary"
+        : "border-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
+    ];
+  }
+
+  return [
+    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-md font-medium",
+    FOCUS_CLASSES,
+    variantClasses[props.variant],
+    props.variant === "link" ? "h-auto p-0" : sizeClasses[props.size],
+  ];
+});
 </script>
 
 <template>

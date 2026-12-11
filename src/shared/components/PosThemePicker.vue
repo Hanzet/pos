@@ -42,7 +42,7 @@ onBeforeUnmount(() => {
       <PosColorSwatch
         v-for="theme in themes"
         :key="theme.id"
-        :color="theme.swatch"
+        :color="theme.dark.primary"
         :label="theme.name"
         :selected="themeId === theme.id"
         @click="setTheme(theme.id)"

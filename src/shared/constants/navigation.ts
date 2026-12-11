@@ -3,6 +3,7 @@ import {
   LayoutDashboardIcon,
   PackageIcon,
   ReceiptIcon,
+  PaletteIcon,
   SettingsIcon,
   ShoppingCartIcon,
   WalletIcon,
@@ -18,4 +19,5 @@ export const NAV_ITEMS: IPosNavItem[] = [
   { label: "Turnos y caja", icon: WalletIcon },
   { label: "Reportes", icon: BarChart3Icon },
   { label: "Configuración", icon: SettingsIcon },
+  { label: "Temas", icon: PaletteIcon, routeName: "TemasView" },
 ];
