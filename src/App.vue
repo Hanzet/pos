@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import BaseToast from "@/shared/components/BaseToast.vue";
+import PosThemePicker from "@/shared/components/PosThemePicker.vue";
+import PosToast from "@/shared/components/PosToast.vue";
 </script>
 
 <template>
   <RouterView />
-  <BaseToast />
+  <PosThemePicker />
+  <PosToast />
 </template>

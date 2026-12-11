@@ -1,59 +1,57 @@
 <template>
-  <BaseCard
-    class="w-full md:w-[30rem]"
-    title="Recuperar contraseña"
-    subtitle="Ingresa tu correo y te enviaremos un enlace para restablecerla"
-  >
-    <template #header>
-      <div class="flex justify-center pt-4">
-        <span
-          class="flex size-12 items-center justify-center rounded-md bg-primary text-primary-foreground"
-        >
-          <KeyRoundIcon class="size-6" />
-        </span>
-      </div>
-    </template>
+  <div class="flex min-h-screen items-center justify-center bg-muted p-3">
+    <PosCard
+      class="w-full md:w-[30rem]"
+      title="Recuperar contraseña"
+      subtitle="Ingresa tu correo y te enviaremos un enlace para restablecerla"
+    >
+      <template #header>
+        <div class="flex justify-center pt-4">
+          <span
+            class="flex size-12 items-center justify-center rounded-md bg-primary text-on-primary"
+          >
+            <KeyRoundIcon class="size-6" />
+          </span>
+        </div>
+      </template>
 
-    <form class="flex flex-col" novalidate @submit.prevent="submit">
-      <BaseInput
-        :model-value="form.email"
-        label="Correo electrónico"
-        type="email"
-        placeholder="Ingrese"
-        :icon="MailIcon"
-        required
-        @update:model-value="form.email = $event"
-      />
+      <form class="flex flex-col" novalidate @submit.prevent="submit">
+        <PosInput
+          :model-value="form.email"
+          label="Correo electrónico"
+          type="email"
+          placeholder="Ingrese"
+          :icon="MailIcon"
+          required
+          @update:model-value="form.email = $event"
+        />
 
-      <BaseButton type="submit" label="Enviar enlace" class="mb-3 w-full" />
+        <PosButton type="submit" label="Enviar enlace" class="mb-3 w-full" />
 
-      <BaseButton
-        type="button"
-        label="Volver a iniciar sesión"
-        variant="link"
-        size="sm"
-        class="w-full"
-        @click="goToLogin"
-      />
-    </form>
+        <PosButton
+          type="button"
+          label="Volver a iniciar sesión"
+          variant="link"
+          size="sm"
+          class="w-full"
+          @click="goToLogin"
+        />
+      </form>
 
-    <template #footer>
-      <p class="m-0 w-full text-center text-sm">© 2026 - POS</p>
-    </template>
-  </BaseCard>
+      <template #footer>
+        <p class="m-0 w-full text-center text-sm">© 2026 - POS</p>
+      </template>
+    </PosCard>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { reactive } from "vue";
 import { useRouter } from "vue-router";
-
-// Icons
 import { KeyRoundIcon, MailIcon } from "@lucide/vue";
-
-// Shared components
-import BaseButton from "@/shared/components/BaseButton.vue";
-import BaseCard from "@/shared/components/BaseCard.vue";
-import BaseInput from "@/shared/components/BaseInput.vue";
+import PosButton from "@/shared/components/PosButton.vue";
+import PosCard from "@/shared/components/PosCard.vue";
+import PosInput from "@/shared/components/PosInput.vue";
 
 const router = useRouter();
 

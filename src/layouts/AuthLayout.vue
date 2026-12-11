@@ -1,5 +1,5 @@
 <template>
-  <div class="flex min-h-screen items-center justify-center bg-muted p-3">
+  <div class="min-h-screen bg-surface text-on-surface">
     <RouterView />
   </div>
 </template>
