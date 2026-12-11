@@ -1,9 +1,21 @@
 import { createRouter, createWebHistory } from "vue-router";
+import { useAuthStore } from "@/modules/login/stores/auth.store";
 import loginRoutes from "@/modules/login/routes";
+import resumenRoutes from "@/modules/resumen/routes";
 
 const router = createRouter({
   history: createWebHistory(),
-  routes: [...loginRoutes],
+  routes: [...loginRoutes, ...resumenRoutes],
+});
+
+router.beforeEach((to) => {
+  const authStore = useAuthStore();
+
+  if (to.meta.requiresAuth === true && !authStore.isAuthenticated) {
+    return { name: "LoginView" };
+  }
+
+  return true;
 });
 
 export default router;

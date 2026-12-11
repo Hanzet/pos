@@ -78,6 +78,7 @@ const { mutate, isPending } = useMutation({
   onSuccess: (response) => {
     authStore.setSession(response);
     toast.success("Sesión iniciada", { duration: 3000 });
+    router.push({ name: "ResumenView" });
   },
   onError: (error: unknown) => {
     toast.error("No se pudo iniciar sesión", {
