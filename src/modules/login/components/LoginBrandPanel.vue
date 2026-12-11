@@ -3,9 +3,13 @@
     class="flex flex-col justify-between gap-8 border-b border-outline-variant bg-surface-container-low p-gutter-lg lg:border-r lg:border-b-0 lg:p-gutter-xl"
   >
     <div class="flex flex-col gap-gutter-lg">
-      <PosBrand name="Kora POS" subtitle="Punto de venta multi-sucursal" :icon="StoreIcon" />
+      <PosBrand
+        name="Kora POS"
+        subtitle="Punto de venta multi-sucursal"
+        :icon="StoreIcon"
+      />
 
-      <div class="flex flex-col gap-3 pt-4">
+      <div class="hidden lg:flex flex-col gap-3 pt-4">
         <PosHeading :level="1" variant="display">
           Control ágil para tu mostrador
         </PosHeading>
@@ -15,10 +19,6 @@
         </p>
       </div>
     </div>
-
-    <p class="font-label text-label-md text-on-surface-variant">
-      Kora POS · Operación segura
-    </p>
   </aside>
 </template>
 
